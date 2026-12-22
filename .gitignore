@@ -1,0 +1,38 @@
+# Generated outputs and local IDE files
+target/
+oh_modules/
+node_modules/
+.hvigor/
+.cxx/
+entry/build/
+scripts/ohos-clang.cmd
+.idea/
+local.properties
+__pycache__/
+*.log
+*.hap
+*.app
+*.zip
+
+# Local signing, provisioning and development settings
+.sign/
+.ohos/
+.env
+.env.*
+*.p12
+*.pfx
+*.cer
+*.csr
+*.p7b
+*.p7c
+*.jks
+*.keystore
+*.key
+*.pem
+*.crt
+*.der
+
+# Public builds are empty until the user imports a content source
+/third-party/*/
+
+/entry/src/main/resources/rawfile/*.js

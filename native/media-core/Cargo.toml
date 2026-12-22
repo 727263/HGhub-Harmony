@@ -1,0 +1,29 @@
+[package]
+name = "hghub-media"
+version = "0.3.4"
+edition = "2021"
+license = "MIT"
+[lib]
+crate-type = ["staticlib", "rlib"]
+[dependencies]
+axum = "0.8"
+tokio = { version = "1", features = ["rt-multi-thread", "net"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "stream"] }
+url = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+hghub-hpp = { path = "../vendor/hpp" }
+
+[patch.crates-io]
+rquickjs-sys = { path = "../vendor/rquickjs-sys" }
+
+# The final static library owns the profile for all Rust dependencies.
+# Keep unwind: the N-API boundary catches plugin panics.
+[profile.release]
+opt-level = "z"
+codegen-units = 1
+lto = "fat"
+debug = false
+strip = "symbols"
+incremental = false
+panic = "unwind"
