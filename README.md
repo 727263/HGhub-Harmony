@@ -27,10 +27,15 @@
 
 ## 项目结构与许可
 
+HGhub 的上游项目是 [Minireel/HGhub](https://github.com/Minireel/HGhub)。本项目是独立开发的鸿蒙原生适配版。[上游插件版](https://github.com/Minireel/HGhub/blob/c8e001cc436796f5855e6a9ab43eb3bd6127b418/src-tauri/Cargo.toml#L29)和鸿蒙版都使用 HPP 运行库来加载和执行 JavaScript 插件。鸿蒙版不预装内容源。
+
 - `entry/src/main/ets`：页面、播放器和内容源管理。`entry/src/main/cpp`：ArkTS 与原生库之间的接口。
 - `native/media-core`、`native/vendor`：媒体核心、HPP、QuickJS 和网络组件。`scripts`：原生构建、许可清单和本地测试工具。
-- 原项目 [hichuv/HGhub](https://github.com/hichuv/HGhub) 的 MIT 声明见 [LICENSE](LICENSE)。**仓库包含非商业许可组件，根目录 MIT 不涵盖全部依赖或整个 HAP。**
-- [HPP 运行库](native/vendor/hpp/LICENSE) 基于 [hghub-multi-source](https://github.com/leizhicheng00000/hghub-multi-source/tree/0bb7c1110f717d8b20f47fd0e0b4e619173ae4f3)，遵循 PolyForm Noncommercial 1.0.0。[适配说明](native/vendor/hpp/HARMONY-NOTES.md)。
+
+**许可按组件区分。** 个人学习、测试和非商业分享可按各组件的许可进行。分发时请保留许可和必要署名；根目录的 MIT 许可不能单独授权将整个 HAP 用于商业用途。
+
+- **早期参考版本**：[hichuv/HGhub](https://github.com/hichuv/HGhub) 是上游的分叉。本项目参考了其中的[早期 MIT 版本](https://github.com/hichuv/HGhub/blob/60fd71f89fecae2ccb31fbaca5717581010500a3/LICENSE)，在根目录 [LICENSE](LICENSE) 保留了该声明。Minireel 的[插件版许可](https://github.com/Minireel/HGhub/blob/c8e001cc436796f5855e6a9ab43eb3bd6127b418/LICENSE)为 PolyForm Noncommercial 1.0.0。
+- **HPP 插件运行库**：鸿蒙版从 [hghub-multi-source](https://github.com/leizhicheng00000/hghub-multi-source/tree/0bb7c1110f717d8b20f47fd0e0b4e619173ae4f3/app/src-tauri/crates/hpp) 引入并适配，遵循 [PolyForm Noncommercial 1.0.0](native/vendor/hpp/LICENSE)。即使没有安装任何内容源，HAP 也包含该运行库。[适配说明](native/vendor/hpp/HARMONY-NOTES.md)。
 - [xray-rust 0.12.0](native/vendor/xray-rust) 遵循 [MPL-2.0](native/vendor/xray-rust/LICENSE)。对应版本源码、修改和第三方通知随本仓库提供。
 - [第三方许可与版权信息](entry/src/main/resources/rawfile/THIRD-PARTY-LICENSES.txt)也随安装包分发。
 
